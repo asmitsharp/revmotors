@@ -1,0 +1,27 @@
+{
+  "name": "gemini-voice-chatbot-client",
+  "version": "1.0.0",
+  "description": "Client-side interface for the Gemini voice chatbot",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js",
+    "serve": "node serve.js",
+    "build": "webpack --mode production",
+    "webpack-dev": "webpack serve --mode development --open"
+  },
+  "keywords": ["gemini", "voice", "chatbot", "frontend", "websocket"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1",
+    "html-webpack-plugin": "^5.6.0",
+    "css-loader": "^6.8.1",
+    "style-loader": "^3.3.3"
+  }
+}

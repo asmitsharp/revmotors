@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Chatbot - Gemini Live</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Voice Chatbot</h1>
+            <div class="connection-status">
+                <span class="status-indicator" id="connectionStatus"></span>
+                <span class="status-text" id="connectionText">Connecting...</span>
+            </div>
+        </header>
+
+        <main class="chat-interface">
+            <div class="chat-display">
+                <div class="conversation-area" id="conversationArea">
+                    <div class="chat-message system">
+                        <span>Welcome! Click the microphone to start talking.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audio-controls">
+                <div class="audio-visualizer" id="audioVisualizer">
+                    <div class="wave-container">
+                        <div class="wave-bar" style="--delay: 0s"></div>
+                        <div class="wave-bar" style="--delay: 0.1s"></div>
+                        <div class="wave-bar" style="--delay: 0.2s"></div>
+                        <div class="wave-bar" style="--delay: 0.3s"></div>
+                        <div class="wave-bar" style="--delay: 0.4s"></div>
+                        <div class="wave-bar" style="--delay: 0.5s"></div>
+                        <div class="wave-bar" style="--delay: 0.6s"></div>
+                        <div class="wave-bar" style="--delay: 0.7s"></div>
+                    </div>
+                </div>
+
+                <button class="mic-button" id="micButton">
+                    <div class="mic-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                        </svg>
+                    </div>
+                    <div class="mic-pulse"></div>
+                </button>
+
+                <div class="recording-indicator" id="recordingIndicator">
+                    <div class="recording-dot"></div>
+                    <span>Recording...</span>
+                </div>
+
+                <div class="ai-speaking-indicator" id="aiSpeakingIndicator">
+                    <div class="ai-pulse"></div>
+                    <span>AI Speaking...</span>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <button class="control-btn" id="clearBtn">Clear Chat</button>
+                <div class="volume-control">
+                    <label for="volumeSlider">Volume:</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                </div>
+            </div>
+        </main>
+
+        <div class="error-message" id="errorMessage">
+            <div class="error-content">
+                <span class="error-text" id="errorText"></span>
+                <button class="error-close" id="errorClose">×</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="audioProcessor.js"></script>
+    <script src="websocketClient.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
